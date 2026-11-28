@@ -8,7 +8,6 @@ new_window none
 new_float none
 
 # Шрифт
-# font pango:monospace 10
 font pango:AnonymicePro Nerd Font Mono 12
 
 # ============================================
@@ -108,7 +107,6 @@ bindsym $mod+Shift+f [floating] fullscreen toggle
 #popup_during_fullscreen all
 popup_during_fullscreen smart
 
-
 # Использование Alt+Tab для вызова интерфейса выбора окон Rofi
 bindsym Mod1+Tab exec --no-startup-id rofi -show window
 
@@ -119,7 +117,9 @@ bindsym $mod+Ctrl+f [floating] resize set $(xdpyinfo | grep dimensions | awk '{p
 bindsym $mod+Ctrl+Shift+f [floating] resize shrink width 400, resize shrink height 300, move position center
 
 # Сделать менеджер сайтов FileZilla полноэкранным
-#for_window [class="FileZilla"] fullscreen enable, floating disable
+for_window [class="FileZilla"] fullscreen enable, floating disable
+for_window [class="KeePassXC"] fullscreen enable, floating disable
+for_window [class="Google-chrome"] fullscreen enable, floating disable
 
 # ============================================
 # Фокус
@@ -148,7 +148,6 @@ exec --no-startup-id feh --bg-fill "$HOME/.config/i3/fon.png"
 # exec --no-startup-id i3-msg "workspace $ws3; exec ~/soft/Telegram/Telegram"
 exec --no-startup-id i3-msg "workspace $ws4; exec google-chrome"
 
-
 # neofetch
 #exec --no-startup-id bash -c 'i3-msg "workspace $ws1"; $term -e bash -c "neofetch; exec bash"'
 
@@ -162,7 +161,10 @@ exec --no-startup-id i3-msg "workspace $ws1"
 # ============================================
 bindsym $mod1+k exec --no-startup-id keepassxc
 bindsym $mod1+f exec --no-startup-id filezilla
-bindsym $mod1+g exec --no-startup-id gvim
+# bindsym $mod1+v exec --no-startup-id $term -e bash -c "nvim; exec bash"
+bindsym $mod1+v exec --no-startup-id $term -e nvim
+bindsym $mod1+Shift+n exec --no-startup-id $term -e nnn
+bindsym $mod1+n exec --no-startup-id "$term -e bash -c 'nnn; exec bash'"
 
 # scrot
 bindsym Print exec scrot -d 0 'screenshot_%y-%m-%d_%H:%M:%S.png' -e 'mv $f ~/screen/'

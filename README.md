@@ -11,7 +11,9 @@
 | `Alt + Tab` | Rofi — список окон (`rofi -show window`) |
 | `Alt + k` | KeePassXC |
 | `Alt + f` | FileZilla |
-| `Alt + g` | GVim |
+| `Alt + v` | nvim |
+| `Alt + n` | nnn |
+| `Alt + N` | nnn без сохранения терминала |
 | `Print` | Скриншот всего экрана (`scrot`) |
 
 ## 🖥️ Рабочие столы
