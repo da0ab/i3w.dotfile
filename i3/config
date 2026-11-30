@@ -204,8 +204,8 @@ bindsym $mod+Shift+Right move right
 # ============================================
 # Деление окон
 # ============================================
-bindsym $mod+F6 split vertical
-bindsym $mod+F7 split horizontal
+bindsym $mod+v split vertical
+bindsym $mod+g split horizontal
 
 # ============================================
 # Базовые клавиши
