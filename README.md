@@ -86,3 +86,15 @@
 - `focus_follows_mouse no` — фокус не следует за мышью
 - `focus_wrapping no` — фокус не переходит на соседний стол
 - `focus_on_window_activation smart` — умный перевод фокуса на новое окно
+
+
+
+
+## Soft
+```
+picom
+feh
+wezterm
+nvim
+nnn
+```

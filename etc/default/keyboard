@@ -1,0 +1,8 @@
+# KEYBOARD CONFIGURATION FILE
+
+XKBMODEL="pc105"
+XKBLAYOUT="us,ru"
+XKBVARIANT=","
+XKBOPTIONS="grp:caps_toggle,grp_led:caps"
+
+BACKSPACE="guess"
