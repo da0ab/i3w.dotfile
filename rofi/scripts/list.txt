@@ -1,7 +1,10 @@
+~/.config/rofi/scripts/list.txt
 ~/.config/i3/config
 ~/.config/polybar/config.ini
 ~/.config/rofi/config.rasi
-~/.config/rofi/scripts/list.txt
+~/.config/wezterm/wezterm.iua
+~/.config/alacritty/alacritty.yml
+~/.config/picom/picom.conf
 
 ~/.bashrc
 ~/.bashrc.d/01-exports.sh

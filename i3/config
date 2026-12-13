@@ -1,6 +1,6 @@
 set $mod Mod4
 set $mod1 Mod1
-set $term wezterm
+set $term alacritty
 exec --no-startup-id picom -b
 
 # Убираем стандартные рамки
@@ -116,10 +116,12 @@ bindsym $mod+Ctrl+f [floating] resize set $(xdpyinfo | grep dimensions | awk '{p
 # Вернуть нормальный размер плавающего окна
 bindsym $mod+Ctrl+Shift+f [floating] resize shrink width 400, resize shrink height 300, move position center
 
-# Сделать менеджер сайтов FileZilla полноэкранным
-for_window [class="FileZilla"] fullscreen enable, floating disable
-for_window [class="KeePassXC"] fullscreen enable, floating disable
-for_window [class="Google-chrome"] fullscreen enable, floating disable
+for_window [class="FileZilla"] floating enable, fullscreen enable
+for_window [class="KeePassXC"] floating enable, fullscreen enable
+for_window [class="Google-chrome"] floating enable, fullscreen enable
+
+
+
 
 # ============================================
 # Фокус
