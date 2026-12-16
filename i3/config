@@ -1,6 +1,6 @@
 set $mod Mod4
 set $mod1 Mod1
-set $term alacritty
+set $term st 
 exec --no-startup-id picom -b
 
 # Убираем стандартные рамки
@@ -147,7 +147,7 @@ exec_always --no-startup-id bash -c "killall -q polybar; polybar main &"
 # Фон
 exec --no-startup-id feh --bg-fill "$HOME/.config/i3/fon.png"
 
-# exec --no-startup-id i3-msg "workspace $ws3; exec ~/soft/Telegram/Telegram"
+exec --no-startup-id i3-msg "workspace $ws3; exec ~/soft/Telegram/Telegram"
 exec --no-startup-id i3-msg "workspace $ws4; exec google-chrome"
 
 # neofetch
@@ -161,12 +161,12 @@ exec --no-startup-id i3-msg "workspace $ws1"
 # ============================================
 # ALT-shortcuts определить класс окна: xprop | grep WM_CLASS
 # ============================================
-bindsym $mod1+k exec --no-startup-id keepassxc
-bindsym $mod1+f exec --no-startup-id filezilla
+bindsym $mod1+Contro+k exec --no-startup-id keepassxc
+bindsym $mod1+Contro+f exec --no-startup-id filezilla
+bindsym $mod1+Contro+v exec --no-startup-id $term -e nvim
+bindsym $mod1+Contro+Shift+n exec --no-startup-id $term -e nnn
+bindsym $mod1+Contro+n exec --no-startup-id "$term -e bash -c 'nnn; exec bash'"
 # bindsym $mod1+v exec --no-startup-id $term -e bash -c "nvim; exec bash"
-bindsym $mod1+v exec --no-startup-id $term -e nvim
-bindsym $mod1+Shift+n exec --no-startup-id $term -e nnn
-bindsym $mod1+n exec --no-startup-id "$term -e bash -c 'nnn; exec bash'"
 
 # scrot
 bindsym Print exec scrot -d 0 'screenshot_%y-%m-%d_%H:%M:%S.png' -e 'mv $f ~/screen/'

@@ -1,0 +1,43 @@
+## Библиотека
+
+sudo apt install build-essential git libx11-dev libxft-dev libxext-dev libharfbuzz-dev pkg-config
+
+
+
+## Скачать
+
+
+git clone https://github.com/LukeSmithxyz/st
+cd st
+
+##  Паддинг
+
+nvim  config.h 
+
+заменить значение на
+
+static int borderpx = 25;  
+
+
+
+##   Вкл использование .Xresources
+
+nvim patches.h 
+nvim patches.def.h
+
+#define XRESOURCES_PATCH 1
+
+## поставь
+
+sudo make install
+
+
+
+## Внеси настройки в ~/.Xresources и обновись
+
+
+xrdb -merge ~/.Xresources
+
+
+
+

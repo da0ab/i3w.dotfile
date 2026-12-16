@@ -3,7 +3,7 @@
 ~/.config/polybar/config.ini
 ~/.config/rofi/config.rasi
 ~/.config/wezterm/wezterm.iua
-~/.config/alacritty/alacritty.yml
+~/.config/alacritty/alacritty.toml
 ~/.config/picom/picom.conf
 
 ~/.bashrc

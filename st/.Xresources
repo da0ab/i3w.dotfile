@@ -1,0 +1,43 @@
+Xft.autohint: true
+Xft.antialias: true
+Xft.hinting: true
+Xft.hintstyle: hintslight
+!Xft.dpi: 120
+Xft.rgba: rgb
+Xft.lcdfilter: lcddefault
+
+
+! st настройки терминала
+
+! Шрифт и размер
+st.font: AnonymicePro Nerd Font Mono:pixelsize=25:antialias=true:autohint=true;
+
+! Прозрачность (от 0.0 до 1.0, работает только если запущен композитор вроде picom)
+  st.alpha: 1
+
+! Основные цвета и курсор
+*.background:  #1e1e2e
+*.foreground:  #ebdbb2
+*.cursorColor: #FFA500
+
+! Обычные цвета (0-7)
+*.color0: #282828
+*.color1: #cc241d
+*.color2: #98971a
+*.color3: #d79921
+*.color4: #458588
+*.color5: #b16286
+*.color6: #50C878
+*.color7: #a89984
+
+! Яркие цвета (8-15)
+*.color8:  #928374
+*.color9:  #fb4934
+*.color10: #b8bb26
+*.color11: #fabd2f
+*.color12: #83a598
+*.color13: #d3869b
+*.color14: #8ec07c
+*.color15: #ebdbb2
+
+
