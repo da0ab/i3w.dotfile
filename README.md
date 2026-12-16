@@ -6,14 +6,14 @@
 
 | Клавиши | Действие |
 |---|---|
-| `Mod4 + Return` | Терминал (`wezterm`) |
+| `Mod4 + Return` | Терминал (`st`) |
 | `Mod4 + d` | Rofi (запуск приложений, `drun`) |
 | `Alt + Tab` | Rofi — список окон (`rofi -show window`) |
-| `Alt + k` | KeePassXC |
-| `Alt + f` | FileZilla |
-| `Alt + v` | nvim |
-| `Alt + n` | nnn |
-| `Alt + N` | nnn без сохранения терминала |
+| `Alt + CTRL + k` | KeePassXC |
+| `Alt + CTRL + f` | FileZilla |
+| `Alt + CTRL+ v` | nvim |
+| `Alt + CTRL+ n` | nnn |
+| `Alt + CTRL+ N` | nnn без сохранения терминала |
 | `Print` | Скриншот всего экрана (`scrot`) |
 
 ## 🖥️ Рабочие столы
@@ -79,7 +79,7 @@
 - `picom -b` — композитор
 - `polybar main` — статус-бар (`exec_always`, перезапускается при reload)
 - `feh --bg-fill ~/.config/i3/fon.png` — обои
-- `nvim` в `wezterm` на столе `1: home`
+- `nvim` в `st` на столе `1: home`
 
 ## 🖱️ Поведение
 
@@ -94,7 +94,7 @@
 ```
 picom
 feh
-wezterm
+st
 nvim
 nnn
 ```
