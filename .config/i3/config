@@ -1,6 +1,6 @@
 set $mod Mod4
 set $mod1 Mod1
-set $term st 
+set $term alacritty 
 exec --no-startup-id picom -b
 
 # Убираем стандартные рамки
@@ -108,7 +108,7 @@ bindsym $mod+Shift+f [floating] fullscreen toggle
 popup_during_fullscreen smart
 
 # Использование Alt+Tab для вызова интерфейса выбора окон Rofi
-bindsym Mod1+Tab exec --no-startup-id rofi -show window
+bindsym Mod1+1 exec --no-startup-id rofi -show window
 
 # Для плавающих: зафиксировать размер как у экрана
 bindsym $mod+Ctrl+f [floating] resize set $(xdpyinfo | grep dimensions | awk '{print $2}' | sed 's/x/ /'), move position 0 0
@@ -119,9 +119,6 @@ bindsym $mod+Ctrl+Shift+f [floating] resize shrink width 400, resize shrink heig
 for_window [class="FileZilla"] floating enable, fullscreen enable
 for_window [class="KeePassXC"] floating enable, fullscreen enable
 for_window [class="Google-chrome"] floating enable, fullscreen enable
-
-
-
 
 # ============================================
 # Фокус
@@ -135,7 +132,6 @@ focus_wrapping no
 
 # Автоматически переводить фокус на новое окно
 focus_on_window_activation smart
-
 
 # ============================================
 # Автозапуск
@@ -161,16 +157,18 @@ exec --no-startup-id i3-msg "workspace $ws1"
 # ============================================
 # ALT-shortcuts определить класс окна: xprop | grep WM_CLASS
 # ============================================
-bindsym $mod1+Contro+k exec --no-startup-id keepassxc
-bindsym $mod1+Contro+f exec --no-startup-id filezilla
-bindsym $mod1+Contro+v exec --no-startup-id $term -e nvim
-bindsym $mod1+Contro+Shift+n exec --no-startup-id $term -e nnn
-bindsym $mod1+Contro+n exec --no-startup-id "$term -e bash -c 'nnn; exec bash'"
+bindsym $mod1+Ctrl+k exec --no-startup-id keepassxc
+bindsym $mod1+Ctrl+f exec --no-startup-id filezilla
+bindsym $mod1+Ctrl+v exec --no-startup-id $term -e nvim
+bindsym $mod1+Ctrl+Shift+n exec --no-startup-id $term -e nnn
+bindsym $mod1+Ctrl+n exec --no-startup-id "$term -e bash -c 'nnn; exec bash'"
 # bindsym $mod1+v exec --no-startup-id $term -e bash -c "nvim; exec bash"
 
 # scrot
-bindsym Print exec scrot -d 0 'screenshot_%y-%m-%d_%H:%M:%S.png' -e 'mv $f ~/screen/'
+#bindsym Print exec scrot -d 0 'screenshot_%y-%m-%d_%H:%M:%S.png' -e 'mv $f ~/screen/'
 #bindsym Ctrl+Print exec scrot -s 'area_%y-%m-%d_%H:%M:%S.png' -e 'mv $f ~/screen/'
+bindsym Print exec --no-startup-id maim ~/screen/screenshot_$(date +%Y-%m-%d_%H-%M-%S).png
+bindsym Ctrl+Print exec --no-startup-id maim -s ~/screen/area_$(date +%Y-%m-%d_%H-%M-%S).png
 
 # ============================================
 # Перемещение
@@ -204,7 +202,7 @@ bindsym $mod+Shift+Up    move up
 bindsym $mod+Shift+Right move right
 
 # ============================================
-# Деление окон
+# Деление окон  -  сначала деления окна - потом  запуск программы
 # ============================================
 bindsym $mod+v split vertical
 bindsym $mod+g split horizontal
@@ -242,7 +240,7 @@ bindsym $mod+Shift+w exec --no-startup-id ~/.config/rofi/scripts/wifi.sh
 bindsym $mod+Shift+t exec --no-startup-id ~/.config/rofi/scripts/rofi-list.sh
 
 
-# Drakula цвета gvim ~/.config/polybar/config.ini
+# Цвета nvim ~/.config/polybar/config.ini
 client.focused          #44475A #44475A #F8F8F2 #BD93F9 #F8F8F2
 client.unfocused        #282A36 #282A36 #6272A4 #282A36 #6272A4
 client.focused_inactive #282A36 #282A36 #6272A4 #282A36 #6272A4
