@@ -1,0 +1,51 @@
+
+% disks, mount, dd, iso
+
+# Показать все диски и разделы в виде дерева
+lsblk -f
+
+# Смонтировать раздел в директорию
+sudo mount <device> <mountpoint>
+
+# Смонтировать раздел с правами текущего пользователя (для FAT32/exFAT/NTFS)
+sudo mount -o uid=$(id -u),gid=$(id -g) <device> <mountpoint>
+
+# Смонтировать ISO-образ как виртуальный диск
+sudo mount -o loop <iso_file> <mountpoint>
+
+# Отмонтировать устройство или точку монтирования
+sudo umount <mounted_target>
+
+# Принудительно отмонтировать (ленивое отмонтирование, если ресурс занят)
+sudo umount -l <mounted_target>
+
+# Узнать, какой процесс мешает отмонтировать диск
+sudo lsof +f -- <mounted_target>
+
+# Записать загрузочный ISO-образ на флешку (ВНИМАНИЕ: указывать диск целиком, напр. /dev/sdb, без цифры!)
+sudo dd if=<iso_file> of=<raw_disk> bs=4M status=progress oflag=sync
+
+# Проверить целостность записанного образа на флешке (сравнение хеш-сумм ISO и флешки)
+sudo cmp -n $(stat -c '%s' <iso_file>) <iso_file> <raw_disk>
+
+# Альтернативная проверка хеша (SHA256) записанных данных на флешке
+sudo head -c $(stat -c '%s' <iso_file>) <raw_disk> | sha256sum && sha256sum <iso_file>
+
+# Проверить, является ли ISO-образ гибридным / загрузочным (покажет таблицу разделов или загрузчик)
+file <iso_file>
+
+# Проверить наличие загрузочной записи (MBR/GPT) на флешке или в образе
+sudo fdisk -l <target_file_or_disk>
+
+# Тестовый запуск загрузочной флешки или ISO в QEMU без перезагрузки ПК (BIOS режим)
+qemu-system-x86_64 -m 2G -enable-kvm -hda <target_file_or_disk>
+
+# Тестовый запуск загрузочной флешки или ISO в QEMU в режиме UEFI (требуется пакет ovmf)
+qemu-system-x86_64 -m 2G -enable-kvm -bios /usr/share/ovmf/OVMF.fd -hda <target_file_or_disk>
+
+$ device: lsblk -lnpo NAME,SIZE,FSTYPE,MOUNTPOINT | grep -v ' /$' --- --column 1
+$ raw_disk: lsblk -dnpo NAME,SIZE,MODEL,TRAN | grep -E 'usb|sd|nvme' --- --column 1
+$ mounted_target: findmnt -rnlo TARGET,SOURCE | grep -E '^/mnt|^/media|^/run/media' --- --column 1
+$ mountpoint: find /mnt /media /run/media -maxdepth 2 -type d 2>/dev/null
+$ iso_file: find . -maxdepth 3 -type f \( -iname "*.iso" -o -iname "*.img" \) 2>/dev/null
+$ target_file_or_disk: (find . -maxdepth 2 -type f \( -iname "*.iso" -o -iname "*.img" \) 2>/dev/null; lsblk -dnpo NAME,SIZE,MODEL) --- --column 1
