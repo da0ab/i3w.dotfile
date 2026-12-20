@@ -50,7 +50,7 @@ new-a() {
     cmd="${cmd#\'}"
     cmd="${cmd%\'}"
 
-    local target="$HOME/.bashrc.d/test.sh"
+    local target="$HOME/.bashrc.d/13-test.sh"
     mkdir -p "$(dirname "$target")"
     touch "$target"
 
@@ -66,4 +66,18 @@ new-a() {
 
     echo "✅ Добавлено в $target:"
     echo "   alias ${name}=\"${escaped_cmd}\""
+}
+pwdc() {
+    local p
+    p=$(realpath "$1") || return 1
+    if command -v wl-copy >/dev/null; then
+        printf '%s' "$p" | wl-copy
+    elif command -v xclip >/dev/null; then
+        printf '%s' "$p" | xclip -selection clipboard
+    elif command -v pbcopy >/dev/null; then
+        printf '%s' "$p" | pbcopy
+    else
+        echo "Нет утилиты для буфера" >&2; return 1
+    fi
+    echo "Скопировано: $p"
 }

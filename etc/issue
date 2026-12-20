@@ -1,9 +1,13 @@
-\e{lightblue}      ██╗███████╗██╗\e{reset}
-\e{lightblue}      ██║╚══███╔╝██║\e{reset}
-\e{lightblue}  ██████║  ███╔╝ ██████╗\e{reset}
-\e{lightblue} ██╔══██║ ███╔╝  ██╔══██╗\e{reset}
-\e{lightblue}  ██████║███████╗██████╔╝\e{reset}
-\e{lightblue}  ╚═════╝╚══════╝╚═════╝ \e{reset}
+\e{lightblue}            ▄▄▄▄ \e{reset}
+\e{lightblue}           ▀▄██▄▀      ▄  \e{reset}
+\e{lightblue}    █       ▄██▄       ▀   ▄ \e{reset}
+\e{lightblue}▄▀▀██ ▄▄▄█▄ █▄▄█ █▄▄▄█ █▀█▀▄ \e{reset}
+\e{lightblue}▀██▀█ ▄█▄██ ▄██▄ █▄█▄█ █████ \e{reset}
+\e{lightblue} ▄▄█▀ █▀▀ █ █▀▀█ █ ▀ █ ▀▄▄▄▀ \e{reset}
+
+
 \e{darkgray}  ─────────────────────────────────────────────\e{reset}
 \e{white}  \S{PRETTY_NAME} \e{darkgray}·\e{reset} \e{yellow}\l\e{reset}
 \e{darkgray}  ─────────────────────────────────────────────\e{reset}
+
+

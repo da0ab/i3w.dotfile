@@ -168,7 +168,8 @@ bindsym $mod1+Ctrl+n exec --no-startup-id "$term -e bash -c 'nnn; exec bash'"
 #bindsym Print exec scrot -d 0 'screenshot_%y-%m-%d_%H:%M:%S.png' -e 'mv $f ~/screen/'
 #bindsym Ctrl+Print exec scrot -s 'area_%y-%m-%d_%H:%M:%S.png' -e 'mv $f ~/screen/'
 bindsym Print exec --no-startup-id maim ~/screen/screenshot_$(date +%Y-%m-%d_%H-%M-%S).png
-bindsym Ctrl+Print exec --no-startup-id maim -s ~/screen/area_$(date +%Y-%m-%d_%H-%M-%S).png
+bindsym $mod+p exec --no-startup-id maim ~/screen/screenshot_$(date +%Y-%m-%d_%H-%M-%S).png
+bindsym Ctrl+$mod+p exec --no-startup-id maim -s ~/screen/area_$(date +%Y-%m-%d_%H-%M-%S).png
 
 # ============================================
 # Перемещение
