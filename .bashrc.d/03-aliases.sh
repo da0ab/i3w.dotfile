@@ -26,7 +26,7 @@ alias okno='xprop | grep WM_CLASS'
 alias win='xprop | grep WM_CLASS'
 alias c='clear'
 alias q='exit'
-alias host='sudo nvim /etc/hosts'
+alias host='nvim /etc/hosts'
 
 alias vv='nvim'
 alias gg='gvim 2>/dev/null'
@@ -45,11 +45,10 @@ alias mk='make && sudo make install'
 alias new='sudo apt-get update && sudo apt-get upgrade'
 alias inst='sudo apt-get update && sudo apt-get install'
 alias deb='sudo dpkg -i'
-alias list='sudo nvim /etc/apt/sources.list'
+alias list='nvim /etc/apt/sources.list'
 
 alias comp='sudo lshw -html > system_info.html'
 alias about='uname -a & lsb_release -a & ifconfig -a'
 
-
-
-
+alias open-secret='gocryptfs ~/soft/pass/secret ~/soft/pass/open-secret && cp ~/soft/pass/open-secret/sitemanager.xml ~/.config/filezilla/sitemanager.xml'
+alias secret='rm -f ~/.config/filezilla/sitemanager.xml && fusermount -u ~/soft/pass/open-secret'
