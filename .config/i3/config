@@ -13,6 +13,7 @@ font pango:AnonymicePro Nerd Font Mono 12
 # ============================================
 # Именные столы
 # ============================================
+
 set $ws1 "1:home"
 set $ws2 "2:term"
 set $ws3 "3:tg"
@@ -26,6 +27,7 @@ set $ws9 "9"
 # ============================================
 # Создание всех столов при старте
 # ============================================
+
 exec --no-startup-id i3-msg "workspace $ws1"
 exec --no-startup-id i3-msg "workspace $ws2"
 exec --no-startup-id i3-msg "workspace $ws3"
@@ -39,6 +41,7 @@ exec --no-startup-id i3-msg "workspace $ws9"
 # ============================================
 # Привязка приложений к столам
 # ============================================
+
 assign [class="Telegram"]  → $ws3
 assign [class="Google-chrome"]   → $ws4
 assign [class="Gimp"]      → $ws6
@@ -48,6 +51,7 @@ assign [class="KeePassXC"] → $ws8
 # ============================================
 # И делать плавающими
 # ============================================
+
 for_window [class="Google-chrome"] floating enable
 for_window [class="Gimp"] floating enable
 for_window [class="FileZilla"] floating enable
@@ -57,6 +61,7 @@ for_window [class="KeePassXC"] floating enable
 # ============================================
 # Переключение рабочих пространств
 # ============================================
+
 bindsym $mod+1 workspace $ws1
 bindsym $mod+2 workspace $ws2
 bindsym $mod+3 workspace $ws3
@@ -70,6 +75,7 @@ bindsym $mod+9 workspace $ws9
 # ============================================
 # Перемещение на рабочее пространство
 # ============================================
+
 bindsym $mod+Shift+1 move container to workspace $ws1
 bindsym $mod+Shift+2 move container to workspace $ws2
 bindsym $mod+Shift+3 move container to workspace $ws3
@@ -107,18 +113,15 @@ bindsym $mod+Shift+f [floating] fullscreen toggle
 #popup_during_fullscreen all
 popup_during_fullscreen smart
 
-# Использование Alt+Tab для вызова интерфейса выбора окон Rofi
-bindsym Mod1+1  exec --no-startup-id rofi -show window
-
 # Для плавающих: зафиксировать размер как у экрана
 bindsym $mod+Ctrl+f [floating] resize set $(xdpyinfo | grep dimensions | awk '{print $2}' | sed 's/x/ /'), move position 0 0
 
 # Вернуть нормальный размер плавающего окна
 bindsym $mod+Ctrl+Shift+f [floating] resize shrink width 400, resize shrink height 300, move position center
 
+# for_window [class="Google-chrome"] floating enable, fullscreen enable
 for_window [class="FileZilla"] floating enable, fullscreen enable
 for_window [class="KeePassXC"] floating enable, fullscreen enable
-for_window [class="Google-chrome"] floating enable, fullscreen enable
 
 # ============================================
 # Фокус
@@ -147,7 +150,7 @@ exec --no-startup-id i3-msg "workspace $ws3; exec ~/soft/Telegram/Telegram"
 exec --no-startup-id i3-msg "workspace $ws4; exec google-chrome"
 
 # neofetch
-#exec --no-startup-id bash -c 'i3-msg "workspace $ws1"; $term -e bash -c "neofetch; exec bash"'
+exec --no-startup-id bash -c 'i3-msg "workspace $ws1"; $term -e bash -c "neofetch; exec bash"'
 
 exec --no-startup-id bash -c 'i3-msg "workspace $ws1"; $term -e bash -c "nvim; exec bash"'
 
@@ -157,9 +160,10 @@ exec --no-startup-id i3-msg "workspace $ws1"
 # ============================================
 # ALT-shortcuts определить класс окна: xprop | grep WM_CLASS
 # ============================================
+
 bindsym $mod1+Ctrl+k exec --no-startup-id keepassxc
 # bindsym $mod1+Ctrl+f exec --no-startup-id filezilla
- bindsym $mod1+Ctrl+v exec --no-startup-id $term -e nvim
+bindsym $mod1+Ctrl+v exec --no-startup-id $term -e nvim
 bindsym $mod1+Ctrl+Shift+n exec --no-startup-id $term -e nnn
 bindsym $mod1+Ctrl+n exec --no-startup-id "$term -e bash -c 'nnn; exec bash'"
 # bindsym $mod1+v exec --no-startup-id $term -e bash -c "nvim; exec bash"
@@ -205,6 +209,7 @@ bindsym $mod+Shift+Right move right
 # ============================================
 # Деление окон  -  сначала деления окна - потом  запуск программы
 # ============================================
+
 bindsym $mod+v split vertical
 bindsym $mod+g split horizontal
 
@@ -231,6 +236,9 @@ bindsym Control+q kill
 # Rofi
 # ============================================
 
+# Использование Alt+1 для вызова интерфейса выбора окон 
+bindsym Mod1+1  exec --no-startup-id rofi -show window
+
 # Выключенние машины
 bindsym $mod+Shift+q exec --no-startup-id ~/.config/rofi/scripts/power-menu.sh
 
@@ -240,8 +248,10 @@ bindsym $mod+Shift+w exec --no-startup-id ~/.config/rofi/scripts/wifi.sh
 # Список настроек
 bindsym $mod+Shift+t exec --no-startup-id ~/.config/rofi/scripts/rofi-list.sh
 
+# ============================================
+# Цвета  ~/.config/polybar/config.ini
+# ============================================
 
-# Цвета nvim ~/.config/polybar/config.ini
 client.focused          #44475A #44475A #F8F8F2 #BD93F9 #F8F8F2
 client.unfocused        #282A36 #282A36 #6272A4 #282A36 #6272A4
 client.focused_inactive #282A36 #282A36 #6272A4 #282A36 #6272A4
